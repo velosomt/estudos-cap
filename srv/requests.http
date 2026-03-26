@@ -1,0 +1,82 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### SalesOrder
+# @name SalesOrder_GET
+GET {{server}}/main/SalesOrder?$expand=item
+Authorization: Basic {{username}}:{{password}}
+
+
+### SalesOrder
+# @name SalesOrder_POST
+POST {{server}}/main/SalesOrder
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "id": 30228710,
+  "amount": 66,
+  "item": [
+    {
+      "id": 16271616
+    },
+    {
+      "id": 16271617
+    }
+  ]
+}
+
+
+### SalesOrder
+# @name SalesOrder_PATCH
+PATCH {{server}}/main/SalesOrder/30228710
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "amount": 999
+}
+
+
+### SalesOrder
+# @name SalesOrder_DELETE
+DELETE {{server}}/main/SalesOrder/30228710
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### ItemsSalesOrder
+# @name ItemsSalesOrder_GET
+GET {{server}}/main/ItemsSalesOrder
+Authorization: Basic {{username}}:{{password}}
+
+
+### ItemsSalesOrder
+# @name ItemsSalesOrder_POST
+POST {{server}}/main/ItemsSalesOrder
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "id": 16271616
+}
+
+
+### ItemsSalesOrder
+# @name ItemsSalesOrder_PATCH
+PATCH {{server}}/main/ItemsSalesOrder/16271616
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "id": 16271616
+}
+
+
+### ItemsSalesOrder
+# @name ItemsSalesOrder_DELETE
+DELETE {{server}}/main/ItemsSalesOrder/16271616
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
